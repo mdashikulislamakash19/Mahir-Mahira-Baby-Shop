@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মাহির ও মাহিরা বেবি শপ - প্রিমিয়াম শিশু পণ্য</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff9a9e 50%, #fecfef 100%);
+            padding: 0.8rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(255,107,157,0.3);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        .header-top { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+
+        .logo { font-size: 1.6rem; font-weight: 700; color: #fff; text-decoration: none; white-space: nowrap; text-shadow: 1px 1px 3px rgba(0,0,0,0.2); }
+        .logo span { color: #fff700; }
+
+        .search-box { position: relative; flex: 1; max-width: 380px; }
+        .search-box input {
+            width: 100%; padding: 10px 45px 10px 18px;
+            border: none; border-radius: 25px; font-size: 14px;
+            outline: none; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .search-btn {
+            position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+            background: #ff6b6b; color: white; border: none;
+            padding: 8px 12px; border-radius: 50%; cursor: pointer;
+        }
+
+        .header-actions { display: flex; gap: 15px; align-items: center; }
+        .cart-icon, .whatsapp-header {
+            font-size: 1.3rem; color: #fff; cursor: pointer;
+            padding: 8px 12px; border-radius: 25px; transition: all 0.3s;
+            text-decoration: none; display: flex; align-items: center; gap: 5px;
+        }
+        .whatsapp-header { background: #25D366; font-size: 0.9rem; font-weight: 600; }
+        .whatsapp-header:hover { background: #1da851; transform: scale(1.05); }
+        .cart-icon:hover { background: rgba(255,255,255,0.2); }
+
+        /* ===== ANNOUNCEMENT BAR ===== */
+        .announcement {
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #ff6b6b);
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+            color: white; text-align: center;
+            padding: 8px; font-size: 0.9rem; font-weight: 600;
+            margin-top: 70px;
+        }
+        @keyframes shimmer { to { background-position: 200% center; } }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 30%, #f953c6 60%, #ff6b9d 100%);
+            min-height: 90vh;
+            display: flex; align-items: center; text-align: center;
+            color: white; position: relative; overflow: hidden;
+            padding: 40px 0;
+        }
+        .hero::before {
+            content: '👶🍼🧸🎀👶🍼🧸🎀👶🍼';
+            position: absolute; top: 10px; left: 0; right: 0;
+            font-size: 2rem; opacity: 0.15; letter-spacing: 20px;
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+
+        .hero-badge {
+            display: inline-block; background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.5);
+            padding: 6px 20px; border-radius: 50px;
+            font-size: 0.9rem; margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease;
+        }
+        .hero-content h1 {
+            font-size: 3.2rem; margin-bottom: 15px; font-weight: 700;
+            animation: fadeInUp 1s ease; text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            line-height: 1.3;
+        }
+        .hero-content p {
+            font-size: 1.2rem; margin-bottom: 30px; opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        .hero-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; animation: fadeInUp 1s ease 0.4s both; }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #fff700, #ffaa00);
+            color: #333; padding: 15px 35px; border-radius: 50px;
+            text-decoration: none; font-weight: 700; font-size: 1.1rem;
+            transition: all 0.3s; box-shadow: 0 8px 25px rgba(255,170,0,0.4);
+        }
+        .cta-button:hover { transform: translateY(-4px); box-shadow: 0 15px 35px rgba(255,170,0,0.6); }
+        .cta-button-2 {
+            display: inline-block; background: transparent;
+            border: 2px solid white; color: white;
+            padding: 15px 35px; border-radius: 50px;
+            text-decoration: none; font-weight: 600; font-size: 1rem;
+            transition: all 0.3s;
+        }
+        .cta-button-2:hover { background: white; color: #764ba2; }
+
+        .hero-stats {
+            display: flex; gap: 40px; justify-content: center;
+            margin-top: 50px; flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+        .stat-item { text-align: center; }
+        .stat-num { font-size: 2rem; font-weight: 700; color: #fff700; }
+        .stat-label { font-size: 0.85rem; opacity: 0.9; }
+
+        /* ===== PRODUCTS ===== */
+        .products-section { padding: 80px 0; background: #f8f9fa; }
+
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-title { font-size: 2.3rem; color: #333; margin-bottom: 10px; }
+        .section-title span { background: linear-gradient(45deg, #ff6b6b, #4ecdc4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .section-subtitle { color: #666; font-size: 1rem; }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px; max-width: 1200px; margin: 0 auto;
+        }
+
+        .product-card {
+            background: white; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08); transition: all 0.4s;
+            position: relative;
+        }
+        .product-card:hover { transform: translateY(-12px); box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+
+        .badge {
+            position: absolute; top: 15px; left: 15px;
+            background: #ff6b6b; color: white;
+            padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+            z-index: 1;
+        }
+        .badge.new { background: #4ecdc4; }
+        .badge.hot { background: #ff9f43; }
+
+        .product-image {
+            height: 220px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 5rem; position: relative;
+        }
+        .product-info { padding: 20px; }
+        .product-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 5px; color: #333; }
+        .product-desc { font-size: 0.85rem; color: #888; margin-bottom: 10px; }
+
+        .price-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+        .product-price { font-size: 1.4rem; font-weight: 700; color: #ff6b6b; }
+        .product-price-old { font-size: 0.9rem; color: #aaa; text-decoration: line-through; }
+
+        .product-rating { display: flex; gap: 2px; margin-bottom: 15px; align-items: center; }
+        .star { color: #ffd700; font-size: 0.85rem; }
+        .rating-count { font-size: 0.8rem; color: #888; margin-left: 5px; }
+
+        .add-to-cart {
+            width: 100%; background: linear-gradient(45deg, #ff6b6b, #ff9f43);
+            color: white; border: none; padding: 12px;
+            border-radius: 10px; font-size: 1rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .add-to-cart:hover { transform: scale(1.03); box-shadow: 0 5px 20px rgba(255,107,107,0.4); }
+
+        /* ===== FEATURES ===== */
+        .features { padding: 80px 0; background: white; }
+        .features-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px; max-width: 1200px; margin: 0 auto;
+        }
+        .feature-item {
+            text-align: center; padding: 35px 20px;
+            border-radius: 20px; background: #f8f9fa;
+            transition: all 0.3s; border: 2px solid transparent;
+        }
+        .feature-item:hover { border-color: #ff6b6b; transform: translateY(-5px); background: white; box-shadow: 0 10px 30px rgba(255,107,107,0.1); }
+        .feature-icon { font-size: 3rem; margin-bottom: 15px; background: linear-gradient(45deg, #ff6b6b, #4ecdc4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .feature-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 10px; color: #333; }
+        .feature-item p { color: #666; font-size: 0.9rem; }
+
+        /* ===== WHATSAPP SECTION ===== */
+        .whatsapp-section {
+            padding: 70px 0;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            text-align: center; color: white;
+        }
+        .whatsapp-section h2 { font-size: 2rem; margin-bottom: 10px; }
+        .whatsapp-section p { font-size: 1.1rem; margin-bottom: 30px; opacity: 0.9; }
+        .whatsapp-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: white; color: #25D366;
+            padding: 15px 40px; border-radius: 50px;
+            text-decoration: none; font-weight: 700; font-size: 1.2rem;
+            transition: all 0.3s; box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        .whatsapp-btn:hover { transform: translateY(-4px); box-shadow: 0 15px 35px rgba(0,0,0,0.3); }
+        .whatsapp-number { font-size: 1.5rem; font-weight: 700; margin-top: 15px; opacity: 0.9; }
+
+        /* ===== CONTACT ===== */
+        .contact-section { padding: 80px 0; background: #f8f9fa; }
+        .contact-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px; max-width: 1000px; margin: 0 auto;
+        }
+        .contact-card {
+            background: white; border-radius: 20px; padding: 35px;
+            text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        .contact-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.12); }
+        .contact-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .contact-card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 10px; color: #333; }
+        .contact-card p, .contact-card a { color: #666; font-size: 1rem; text-decoration: none; }
+        .contact-card a:hover { color: #ff6b6b; }
+
+        /* ===== FOOTER ===== */
+        .footer { background: #1a1a2e; color: white; padding: 60px 0 20px; }
+        .footer-content {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px; margin-bottom: 40px;
+        }
+        .footer-logo { font-size: 1.5rem; font-weight: 700; margin-bottom: 15px; color: #ff6b9d; }
+        .footer-desc { color: #aaa; font-size: 0.9rem; line-height: 1.8; }
+        .footer-section h3 { margin-bottom: 20px; color: #ff6b9d; font-size: 1.1rem; }
+        .footer-section a { color: #bbb; text-decoration: none; display: block; margin-bottom: 10px; transition: color 0.3s; font-size: 0.9rem; }
+        .footer-section a:hover { color: #ff6b9d; }
+        .social-links { display: flex; gap: 12px; margin-top: 15px; }
+        .social-link {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: rgba(255,255,255,0.1); display: flex;
+            align-items: center; justify-content: center;
+            text-decoration: none; color: white; transition: all 0.3s; font-size: 1rem;
+        }
+        .social-link:hover { background: #ff6b9d; transform: scale(1.1); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid #333; color: #888; font-size: 0.85rem; }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== FLOATING WHATSAPP BUTTON ===== */
+        .float-whatsapp {
+            position: fixed; bottom: 25px; right: 25px;
+            background: #25D366; color: white;
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; text-decoration: none;
+            box-shadow: 0 5px 20px rgba(37,211,102,0.5);
+            z-index: 999; animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%,100% { box-shadow: 0 5px 20px rgba(37,211,102,0.5); }
+            50% { box-shadow: 0 5px 40px rgba(37,211,102,0.8); }
+        }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2rem; }
+            .header-top { flex-wrap: wrap; }
+            .search-box { order: 3; max-width: 100%; width: 100%; }
+            .section-title { font-size: 1.8rem; }
+            .hero-stats { gap: 25px; }
+            .stat-num { font-size: 1.5rem; }
+            .whatsapp-header span { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/8801534548027" class="float-whatsapp" target="_blank" title="WhatsApp-এ যোগাযোগ করুন">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="header-top">
+            <a href="#" class="logo">মাহির ও <span>মাহিরা</span> 🍼</a>
+            <div class="search-box">
+                <input type="text" placeholder="শিশু পণ্য খুঁজুন...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="header-actions">
+                <a href="https://wa.me/8801534548027" class="whatsapp-header" target="_blank">
+                    <i class="fab fa-whatsapp"></i> <span>অর্ডার করুন</span>
+                </a>
+                <div class="cart-icon" style="position:relative;">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Announcement -->
+<div class="announcement">
+    🎉 বিশেষ অফার! ৳৫০০ এর উপরে অর্ডারে ফ্রি হোম ডেলিভারি! &nbsp;|&nbsp; 📞 অর্ডার: 01534-548027 &nbsp;|&nbsp; 🎁 নতুন পণ্য এসেছে!
+</div>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">🇧🇩 ঢাকা থেকে সারা বাংলাদেশে ডেলিভারি</div>
+            <h1>আপনার শিশুর জন্য<br>সেরা পণ্য 👶</h1>
+            <p>নিরাপদ, মানসম্পন্ন ও সাশ্রয়ী মূল্যে প্রিমিয়াম বেবি প্রোডাক্ট</p>
+            <div class="hero-buttons">
+                <a href="#products" class="cta-button">🛍️ এখনই কেনাকাটা করুন</a>
+                <a href="https://wa.me/8801534548027" class="cta-button-2" target="_blank">💬 WhatsApp অর্ডার</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-num">৫০০+</div>
+                    <div class="stat-label">সন্তুষ্ট গ্রাহক</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">১০০+</div>
+                    <div class="stat-label">পণ্যের সংখ্যা</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">৯৮%</div>
+                    <div class="stat-label">ইতিবাচক রিভিউ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products -->
+<section class="products-section" id="products">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">আমাদের <span>সেরা পণ্যসমূহ ✨</span></h2>
+            <p class="section-subtitle">সকল পণ্য ১০০% নিরাপদ ও মানসম্পন্ন</p>
+        </div>
+        <div class="products-grid">
+
+            <div class="product-card">
+                <div class="badge">সেরা বিক্রি</div>
+                <div class="product-image" style="background: linear-gradient(135deg, #ffebee, #fce4ec);">👕</div>
+                <div class="product-info">
+                    <h3 class="product-title">অর্গানিক বেবি পোশাক</h3>
+                    <p class="product-desc">নরম সুতার তৈরি, শিশুর ত্বকের জন্য নিরাপদ</p>
+                    <div class="price-row">
+                        <span class="product-price">৳ ৮৫০</span>
+                        <span class="product-price-old">৳ ১,২০০</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star star"></i><i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i><i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <span class="rating-count">(৪৮)</span>
+                    </div>
+                    <button class="add-to-cart" onclick="orderNow('অর্গানিক বেবি পোশাক', '৳ ৮৫০')">🛒 অর্ডার করুন</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="badge hot">হট ডিল</div>
+                <div class="product-image" style="background: linear-gradient(135deg, #e3f2fd, #e1f5fe);">🍼</div>
+                <div class="product-info">
+                    <h3 class="product-title">বেবি ফিডিং বোতল সেট</h3>
+                    <p class="product-desc">BPA-free, ৩টি বোতল একসাথে</p>
+                    <div class="price-row">
+                        <span class="product-price">৳ ৬৫০</span>
+                        <span class="product-price-old">৳ ৯০০</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star star"></i><i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i><i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <span class="rating-count">(৬২)</span>
+                    </div>
+                    <button class="add-to-cart" onclick="orderNow('বেবি ফিডিং বোতল সেট', '৳ ৬৫০')">🛒 অর্ডার করুন</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="badge new">নতুন</div>
+                <div class="product-image" style="background: linear-gradient(135deg, #f1f8e9, #e8f5e9);">🧸</div>
+                <div class="product-info">
+                    <h3 class="product-title">বেবি টয়স সেট</h3>
+                    <p class="product-desc">রঙিন ও শিক্ষামূলক খেলনা, ৬ মাস+</p>
+                    <div class="price-row">
+                        <span class="product-price">৳ ১,১০০</span>
+                        <span class="product-price-old">৳ ১,৫০০</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star star"></i><i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i><i class="fas fa-star star"></i>
+                        <i class="fas fa-star-half-alt star"></i>
+                        <span class="rating-count">(৩৫)</span>
+                    </div>
+                    <button class="add-to-cart" onclick="orderNow('বেবি টয়স সেট', '৳ ১,১০০')">🛒 অর্ডার করুন</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image" style="background: linear-gradient(135deg, #fff3e0, #fbe9e7);">🛏️</div>
+                <div class="product-info">
+                    <h3 class="product-title">বেবি ক্রিব / দোলনা</h3>
+                    <p class="product-desc">উচ্চমানের কাঠের তৈরি, নিরাপদ ডিজাইন</p>
+                    <div class="price-row">
+                        <span class="product-price">৳ ৮,৫০০</span>
+                        <span class="product-price-old">৳ ১২,০০০</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star star"></i><i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i><i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <span class="rating-count">(২৮)</span>
+                    </div>
+                    <button class="add-to-cart" onclick="orderNow('বেবি ক্রিব / দোলনা', '৳ ৮,৫০০')">🛒 অর্ডার করুন</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="badge">জনপ্রিয়</div>
+                <div class="product-image" style="background: linear-gradient(135deg, #f3e5f5, #ede7f6);">🚼</div>
+                <div class="product-info">
+                    <h3 class="product-title">বেবি স্ট্রলার</h3>
+                    <p class="product-desc">হালকা ওজন, ভাঁজযোগ্য, সহজে বহনযোগ্য</p>
+                    <div class="price-row">
+                        <span class="product-price">৳ ৫,৫০০</span>
+                        <span class="product-price-old">৳ ৭,০০০</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star star"></i><i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i><i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <span class="rating-count">(৫১)</span>
+                    </div>
+                    <button class="add-to-cart" onclick="orderNow('বেবি স্ট্রলার', '৳ ৫,৫০০')">🛒 অর্ডার করুন</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="badge new">নতুন</div>
+                <div class="product-image" style="background: linear-gradient(135deg, #e8f5e9, #e0f7fa);">💊</div>
+                <div class="product-info">
+                    <h3 class="product-title">বেবি কেয়ার কিট</h3>
+                    <p class="product-desc">লোশন, শ্যাম্পু, পাউডার সহ সম্পূর্ণ সেট</p>
+                    <div class="price-row">
+                        <span class="product-price">৳ ১,৩৫০</span>
+                        <span class="product-price-old">৳ ১,৮০০</span>
+                    </div>
+                    <div class="product-rating">
+                        <i class="fas fa-star star"></i><i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i><i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <span class="rating-count">(৪৪)</span>
+                    </div>
+                    <button class="add-to-cart" onclick="orderNow('বেবি কেয়ার কিট', '৳ ১,৩৫০')">🛒 অর্ডার করুন</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="features">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">কেন আমাদের <span>বেছে নেবেন?</span></h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-truck"></i></div>
+                <h3 class="feature-title">দ্রুত ডেলিভারি</h3>
+                <p>ঢাকায় ২৪ ঘন্টা, সারা বাংলাদেশে ৩-৫ দিন</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3 class="feature-title">১০০% নিরাপদ</h3>
+                <p>সকল পণ্য শিশুর জন্য নিরাপদ ও সার্টিফাইড</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-undo"></i></div>
+                <h3 class="feature-title">সহজ রিটার্ন</h3>
+                <p>৭ দিনের মধ্যে রিটার্ন বা পরিবর্তনের সুবিধা</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fab fa-whatsapp"></i></div>
+                <h3 class="feature-title">WhatsApp সাপোর্ট</h3>
+                <p>সকাল ৯টা - রাত ১০টা পর্যন্ত সহায়তা</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WhatsApp CTA -->
+<section class="whatsapp-section">
+    <div class="container">
+        <h2>📱 সরাসরি WhatsApp-এ অর্ডার করুন!</h2>
+        <p>যেকোনো পণ্য সম্পর্কে জানতে বা অর্ডার দিতে এখনই WhatsApp করুন</p>
+        <a href="https://wa.me/8801534548027" class="whatsapp-btn" target="_blank">
+            <i class="fab fa-whatsapp" style="font-size:1.5rem;"></i>
+            WhatsApp করুন
+        </a>
+        <p class="whatsapp-number">📞 01534-548027</p>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="contact-section" id="contact">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">আমাদের <span>সাথে যোগাযোগ করুন</span></h2>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📍</div>
+                <h3>আমাদের ঠিকানা</h3>
+                <p>৭২/১১, নর্থ মানিকদি<br>ইউনাইটেড গার্ডেন বি<br>ঢাকা - ১২০৬</p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">📱</div>
+                <h3>WhatsApp / ফোন</h3>
+                <a href="https://wa.me/8801534548027">01534-548027</a>
+                <p style="margin-top:8px; font-size:0.85rem;">সকাল ৯টা - রাত ১০টা</p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">🕐</div>
+                <h3>শপ খোলার সময়</h3>
+                <p>শনি - বৃহস্পতি<br>সকাল ১০টা - রাত ৯টা<br>শুক্রবার: বিকাল ৩টা - রাত ৯টা</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div>
+                <div class="footer-logo">মাহির ও মাহিরা 🍼</div>
+                <p class="footer-desc">আপনার শিশুর সুখ ও সুরক্ষাই আমাদের লক্ষ্য। মানসম্পন্ন পণ্য, সাশ্রয়ী মূল্যে।</p>
+                <div class="social-links">
+                    <a href="https://wa.me/8801534548027" class="social-link" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>দ্রুত লিংক</h3>
+                <a href="#products">সকল পণ্য</a>
+                <a href="#contact">যোগাযোগ</a>
+                <a href="https://wa.me/8801534548027" target="_blank">অর্ডার করুন</a>
+            </div>
+            <div class="footer-section">
+                <h3>যোগাযোগ</h3>
+                <a href="#">📍 ৭২/১১, নর্থ মানিকদি, ঢাকা-১২০৬</a>
+                <a href="https://wa.me/8801534548027">📱 01534-548027</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© ২০২৪ মাহির ও মাহিরা বেবি শপ। সর্বস্বত্ব সংরক্ষিত। ❤️ ঢাকা, বাংলাদেশ</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+function orderNow(productName, price) {
+    const message = `হ্যালো! আমি "${productName}" (${price}) অর্ডার করতে চাই।`;
+    const url = `https://wa.me/8801534548027?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
